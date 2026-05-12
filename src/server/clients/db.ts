@@ -4,6 +4,7 @@ import { env } from "~/env";
 
 function ensureVerifyFullSsl(url: string): string {
   const parsed = new URL(url);
+  if (parsed.searchParams.get("sslmode") === "disable") return url;
   if (parsed.searchParams.get("sslmode") !== "verify-full") {
     parsed.searchParams.set("sslmode", "verify-full");
   }
